@@ -53,6 +53,7 @@ packages:
         - mise
         - neovim
         - pi-coding-agent
+        - podman
         - pre-commit
         - rclone
         - repo
@@ -78,7 +79,6 @@ packages:
         - commander-one
         - codex
         - copilot-cli
-        - docker-desktop
         - font-fira-code-nerd-font
         - font-jetbrains-mono-nerd-font
         - gimp
@@ -120,7 +120,7 @@ packages:
       - apt-utils
       - build-essential
       - ca-certificates
-      - docker.io
+      - podman
       - file
       - findutils
       - gawk

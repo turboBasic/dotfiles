@@ -30,8 +30,6 @@
         /dev/null \
         --id-as='_chezmoi' \
         https://raw.githubusercontent.com/twpayne/chezmoi/refs/heads/master/completions/chezmoi.zsh \
-        --id-as='_docker' \
-        https://raw.githubusercontent.com/docker/cli/master/contrib/completion/zsh/_docker \
         --id-as='_gpg' \
         https://raw.githubusercontent.com/johan/zsh/master/Completion/Unix/Command/_gpg \
         --id-as='_kubectl' \
@@ -41,6 +39,20 @@
             touch _kubectl
             if (( $+commands[kubectl] )); then
                 kubectl completion zsh >| _kubectl
+            fi
+        ' \
+        --run-atpull \
+        --atpull='%atclone' \
+        /dev/null
+
+    zinit --light-mode --lucid --wait --as='completion' --is-snippet for \
+        --id-as='_podman' \
+        --nocompile='!' \
+        --pick='_podman' \
+        --atclone='
+            touch _podman
+            if (( $+commands[podman] )); then
+                podman completion zsh >| _podman
             fi
         ' \
         --run-atpull \
