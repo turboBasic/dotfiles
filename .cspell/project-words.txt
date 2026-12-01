@@ -84,6 +84,10 @@ zbar
 zman
 zstd
 
+# Herdr App
+titlebar
+worktrees
+
 # Chezmoi words
 apts
 chezmoidata

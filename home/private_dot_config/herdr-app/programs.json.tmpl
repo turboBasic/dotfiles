@@ -1,0 +1,128 @@
+{
+  "programs": {
+    "claude": {
+      "name": "Claude Code",
+      "icon": "icons/claude.svg",
+      "run": [
+        "{{ lookPath "claude" | default "claude" }}",
+        "--permission-mode",
+        "manual"
+      ]
+    },
+    "claude-plan": {
+      "name": "Claude Code (Plan)",
+      "icon": "icons/claude.svg",
+      "run": [
+        "{{ lookPath "claude" | default "claude" }}",
+        "--permission-mode",
+        "plan"
+      ]
+    },
+    "claude-autonomous": {
+      "name": "Claude Code (Autonomous)",
+      "icon": "icons/claude.svg",
+      "run": [
+        "{{ lookPath "claude" | default "claude" }}",
+        "--permission-mode",
+        "auto"
+      ]
+    },
+    "codex": {
+      "name": "Codex",
+      "icon": "icons/codex.svg",
+      "run": [
+        "codex",
+        "--no-daemon",
+        "--ask-for-approval",
+        "on-request",
+        "--sandbox",
+        "workspace-write",
+        "-c",
+        "tui.copy_on_select=\"always\""
+      ]
+    },
+    "codex-no-sandbox": {
+      "name": "Codex (No sandbox)",
+      "icon": "icons/codex.svg",
+      "run": [
+        "codex",
+        "--no-daemon",
+        "--ask-for-approval",
+        "on-request",
+        "--sandbox",
+        "danger-full-access",
+        "-c",
+        "tui.copy_on_select=\"always\""
+      ]
+    },
+    "codex-medium": {
+      "name": "Codex (Medium)",
+      "icon": "icons/codex.svg",
+      "run": [
+        "codex",
+        "--no-daemon",
+        "--ask-for-approval",
+        "on-request",
+        "--sandbox",
+        "workspace-write",
+        "-c",
+        "model_reasoning_effort=\"medium\"",
+        "-c",
+        "tui.copy_on_select=\"always\""
+      ]
+    },
+    "codex-high": {
+      "name": "Codex (High)",
+      "icon": "icons/codex.svg",
+      "run": [
+        "codex",
+        "--no-daemon",
+        "--ask-for-approval",
+        "on-request",
+        "--sandbox",
+        "workspace-write",
+        "-c",
+        "model_reasoning_effort=\"high\"",
+        "-c",
+        "tui.copy_on_select=\"always\""
+      ]
+    },
+    "codex-autonomous": {
+      "name": "Codex (Autonomous)",
+      "icon": "icons/codex.svg",
+      "run": [
+        "codex",
+        "--no-daemon",
+        "--approve-for-me",
+        "-c",
+        "tui.copy_on_select=\"always\""
+      ]
+    },
+    "opencode": {
+      "name": "OpenCode",
+      "icon": "icons/opencode.svg",
+      "run": [
+        "{{ .chezmoi.homeDir }}/.local/share/mise/installs/opencode/latest/node_modules/.bin/opencode"
+      ]
+    },
+    "copilot": {
+      "name": "GitHub Copilot CLI",
+      "icon": "icons/copilot.svg",
+      "run": [
+        "copilot",
+        "--mode",
+        "interactive"
+      ]
+    },
+    "copilot-autonomous": {
+      "name": "Copilot CLI (Autonomous)",
+      "icon": "icons/copilot.svg",
+      "run": [
+        "copilot",
+        "--mode",
+        "autopilot",
+        "--assisted-approval"
+      ]
+    }
+  }
+}

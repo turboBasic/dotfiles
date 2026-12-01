@@ -1,0 +1,10 @@
+# Local Herdr preferences
+
+- Use Herdr App, not the separate legacy `herdr` TUI.
+- Organize spaces around repositories and tasks discovered under `{{ .chezmoi.homeDir }}/00-projects`; do not maintain a fixed repository list.
+- Use tabs by default and split panes when comparing or monitoring work.
+- For concurrent writers in one repository, use separate worktrees. Do not create or remove repositories, branches, worktrees, sessions, or user data unless the task explicitly asks for it.
+- Use the Homebrew Claude Code launcher found on `PATH`; leave the mise-managed Claude CLI and all agent-specific configuration independent of Herdr.
+- Treat Default profiles as supervised. Use an Autonomous profile only when the task calls for it; retain workspace and path restrictions.
+- Keep Codex's configured model/provider. Herdr's Medium/High launchers change reasoning effort only.
+- Leave the current VS Code setup and Herdr layout/shortcuts intact.

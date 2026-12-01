@@ -18,6 +18,7 @@
 Library
 .config/docker-mcp
 .config/rclone
+.config/herdr-app
 {{ end }}
 {{ if ne .chezmoi.os "linux" }}
 .config/Code
