@@ -135,6 +135,16 @@ vscodeExtensions:
     - tylerharris.terraform-link-docs
     - willasm.obsidian-md-vsc
     - zainchen.json
+  advent-of-code:
+    - betterthantomorrow.calva
+    - betterthantomorrow.calva-spritz
+    - marlon407.code-groovy
+    - ms-python.debugpy
+    - ms-python.python
+    - ms-python.vscode-pylance
+    - ms-python.vscode-python-envs
+    - redhat.java
+    - vscjava.vscode-java-debug
   ai-infra:
     - bierner.github-markdown-preview
     - bierner.markdown-checkbox
