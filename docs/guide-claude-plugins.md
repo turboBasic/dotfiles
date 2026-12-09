@@ -34,6 +34,10 @@ Claude files remain the source of truth:
   agents to `~/.codex/agents/` as Codex TOML, using the plugin's own `scripts/codex_agents.py`. Codex plugins
   carry no agents. The script re-runs when a plugin update changes the install path, and skips quietly when
   the user-scope plugin is absent.
+- Copilot loads the `planning` agents from its own plugin install, outside chezmoi; its state lives in
+  `~/.copilot/config.json`. Once per machine: `copilot plugin marketplace add turboBasic/claude-plugins`, then
+  `copilot plugin install planning@turbobasic`. After a Claude plugin update: `copilot plugin update planning@turbobasic`
+  and, if it is disabled, `copilot plugin enable planning@turbobasic`.
 - `home/private_dot_config/claude/mcp.json` owns Context7's server configuration. Chezmoi
   derives Codex and Copilot registrations from it; edit the Claude JSON, then apply.
 
