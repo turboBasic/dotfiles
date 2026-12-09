@@ -6,7 +6,7 @@
 .copilot/skills/zinit
 {{ end }}
 
-{{ range $plugin, $skills := dict "scaffold@turbobasic" (list "modern-python" "new-project") "stacks@turbobasic" (list "shell" "go" "terraform") }}
+{{ range $plugin, $skills := dict "scaffold@turbobasic" (list "modern-python" "new-project") "stacks@turbobasic" (list "shell" "go" "terraform") "planning@turbobasic" (list "write-adr") }}
 {{ range $skills }}
 {{ if not (includeTemplate "claude-plugin-skill-path" (dict "homeDir" $.chezmoi.homeDir "plugin" $plugin "skillPath" (joinPath "skills" .))) }}
 .agents/skills/{{ . }}

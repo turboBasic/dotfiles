@@ -7,7 +7,12 @@ In reused skills, resolve `${CLAUDE_SKILL_DIR}` to the real directory containing
 
 Claude plugin-qualified skill names map to Codex's catalog names:
 `scaffold:modern-python` -> `modern-python`, `scaffold:new-project` -> `new-project`,
-`stacks:shell` -> `shell`, `stacks:go` -> `go`, and `stacks:terraform` -> `terraform`.
+`stacks:shell` -> `shell`, `stacks:go` -> `go`, `stacks:terraform` -> `terraform`, and
+`planning:write-adr` -> `write-adr`.
 Load the corresponding Codex skill whenever the shared instructions require the Claude skill.
 
 When working with files matching `paths` in `~/.claude/rules/task-runners.md`, read and follow that rule.
+{{- if stat (joinPath .chezmoi.homeDir ".codex/RTK.md") }}
+
+@{{ .chezmoi.homeDir }}/.codex/RTK.md
+{{- end }}

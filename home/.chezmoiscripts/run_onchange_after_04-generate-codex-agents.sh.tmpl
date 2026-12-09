@@ -1,0 +1,22 @@
+#!/bin/sh
+{{- $registry := joinPath .chezmoi.homeDir ".claude/plugins/installed_plugins.json" -}}
+{{- $root := "" -}}
+{{- if stat $registry -}}
+  {{- range (index (include $registry | fromJson).plugins "planning@turbobasic" | default (list)) -}}
+    {{- if eq .scope "user" -}}{{- $root = .installPath -}}{{- end -}}
+  {{- end -}}
+{{- end }}
+
+# planning plugin path: {{ $root }}
+
+# The path above changes on every plugin update, which re-runs this script.
+# Codex plugins carry no agents, so the plugin's Markdown agents are converted to Codex TOML here.
+root="{{ $root }}"
+script="$root/scripts/codex_agents.py"
+
+if [ ! -f "$script" ]; then
+    echo "codex-agents: planning plugin or its converter missing, skipping" >&2
+    exit 0
+fi
+
+python3 "$script" --out "$HOME/.codex/agents"
