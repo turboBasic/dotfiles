@@ -24,9 +24,12 @@ Verify installations with `claude plugin list`.
 Claude files remain the source of truth:
 
 - Codex and Copilot global instruction files point to `~/.claude/CLAUDE.md`.
-- Copilot discovers `~/.claude/skills/`; Codex uses links under `~/.agents/skills/`.
+- Copilot discovers `~/.claude/skills/` and global `~/.agents/skills/` (measured 2026-12-09 with Copilot CLI 1.0.124);
+  Codex uses links under `~/.agents/skills/`.
 - The Zinit and Codex scaffold/stack skill links resolve the installed user-scope plugin path. Apply them after
   installing or updating the Claude plugin; project-scoped installs are not exposed globally.
+- `home/dot_codex/private_AGENTS.md.tmpl` is a template so it keeps the `@…/.codex/RTK.md` import that
+  `rtk init` adds to the live file, only while that file exists; apply never drops the import.
 - `home/private_dot_config/claude/mcp.json` owns Context7's server configuration. Chezmoi
   derives Codex and Copilot registrations from it; edit the Claude JSON, then apply.
 
@@ -34,9 +37,9 @@ These adapters share instructions, skills and the Context7 registration only. Th
 install Claude plugins or transfer Claude-specific settings, hooks or MCP servers. In
 particular, discovering a skill does not register its MCP server.
 
-Codex exposes `scaffold:modern-python`, `scaffold:new-project`, `stacks:shell`, `stacks:go`
-and `stacks:terraform` as `modern-python`, `new-project`, `shell`, `go` and `terraform` in
-`~/.agents/skills/`, matching each skill's existing `name` metadata. Its global `AGENTS.md`
+Codex exposes `scaffold:modern-python`, `scaffold:new-project`, `stacks:shell`, `stacks:go`,
+`stacks:terraform` and `planning:write-adr` as `modern-python`, `new-project`, `shell`, `go`,
+`terraform` and `write-adr` in `~/.agents/skills/`, matching each skill's existing `name` metadata. Its global `AGENTS.md`
 maps the shared instructions' plugin-qualified names to these catalog names. Chezmoi omits
 links when the corresponding user-scope plugin or `SKILL.md` is absent, so machines without
 those plugins do not get broken links. The plugin directories remain the source of truth,
