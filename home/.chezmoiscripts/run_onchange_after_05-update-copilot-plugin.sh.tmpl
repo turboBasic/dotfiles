@@ -1,0 +1,26 @@
+#!/bin/sh
+{{- $registry := joinPath .chezmoi.homeDir ".claude/plugins/installed_plugins.json" -}}
+{{- $root := "" -}}
+{{- if stat $registry -}}
+  {{- range (index (include $registry | fromJson).plugins "planning@turbobasic" | default (list)) -}}
+    {{- if eq .scope "user" -}}{{- $root = .installPath -}}{{- end -}}
+  {{- end -}}
+{{- end }}
+
+# planning plugin path: {{ $root }}
+
+# The path above changes on every Claude plugin update, which re-runs this script.
+# Copilot keeps its own copy of the plugin, so it is updated here to follow the Claude install.
+# Enabling or installing stays manual: that is a choice about the machine, not about versions.
+if [ -z "{{ $root }}" ]; then
+    echo "copilot-plugin: user-scope planning plugin missing, skipping" >&2
+    exit 0
+fi
+
+if ! command -v copilot >/dev/null 2>&1 || ! copilot plugin list 2>/dev/null | grep -q 'planning@turbobasic'; then
+    echo "copilot-plugin: planning@turbobasic not installed in Copilot, skipping" >&2
+    exit 0
+fi
+
+# Needs the network; a failure must not fail the whole apply.
+copilot plugin update planning@turbobasic || echo "copilot-plugin: update failed, run it by hand" >&2
