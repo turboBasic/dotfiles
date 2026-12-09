@@ -36,8 +36,9 @@ Claude files remain the source of truth:
   the user-scope plugin is absent.
 - Copilot loads the `planning` agents from its own plugin install, outside chezmoi; its state lives in
   `~/.copilot/config.json`. Once per machine: `copilot plugin marketplace add turboBasic/claude-plugins`, then
-  `copilot plugin install planning@turbobasic`. After a Claude plugin update: `copilot plugin update planning@turbobasic`
-  and, if it is disabled, `copilot plugin enable planning@turbobasic`.
+  `copilot plugin install planning@turbobasic` (the install step is not measured; the plugin was already
+  installed here). After a Claude plugin update: `copilot plugin update planning@turbobasic` and, if it is
+  disabled, `copilot plugin enable planning@turbobasic`.
 - `home/private_dot_config/claude/mcp.json` owns Context7's server configuration. Chezmoi
   derives Codex and Copilot registrations from it; edit the Claude JSON, then apply.
 
