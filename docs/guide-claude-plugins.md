@@ -26,10 +26,10 @@ Claude files remain the source of truth:
 - Codex and Copilot global instruction files point to `~/.claude/CLAUDE.md`.
 - Copilot discovers `~/.claude/skills/` and global `~/.agents/skills/` (measured 2026-12-09 with Copilot CLI 1.0.124);
   Codex uses links under `~/.agents/skills/`.
-- The Zinit and Codex scaffold/stack skill links resolve the installed user-scope plugin path. Apply them after
+- The Zinit and Codex scaffold, stack and planning skill links resolve the installed user-scope plugin path. Apply them after
   installing or updating the Claude plugin; project-scoped installs are not exposed globally.
 - `home/dot_codex/private_AGENTS.md.tmpl` is a template so it keeps the `@…/.codex/RTK.md` import that
-  `rtk init` adds to the live file, only while that file exists; apply never drops the import.
+  `rtk init` adds to the live file; the import is rendered only while `~/.codex/RTK.md` exists.
 - `home/private_dot_config/claude/mcp.json` owns Context7's server configuration. Chezmoi
   derives Codex and Copilot registrations from it; edit the Claude JSON, then apply.
 
