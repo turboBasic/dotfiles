@@ -30,6 +30,10 @@ Claude files remain the source of truth:
   installing or updating the Claude plugin; project-scoped installs are not exposed globally.
 - `home/dot_codex/private_AGENTS.md.tmpl` is a template so it keeps the `@…/.codex/RTK.md` import that
   `rtk init` adds to the live file; the import is rendered only while `~/.codex/RTK.md` exists.
+- `home/.chezmoiscripts/run_onchange_after_04-generate-codex-agents.sh.tmpl` writes the `planning` plugin's
+  agents to `~/.codex/agents/` as Codex TOML, using the plugin's own `scripts/codex_agents.py`. Codex plugins
+  carry no agents. The script re-runs when a plugin update changes the install path, and skips quietly when
+  the user-scope plugin is absent.
 - `home/private_dot_config/claude/mcp.json` owns Context7's server configuration. Chezmoi
   derives Codex and Copilot registrations from it; edit the Claude JSON, then apply.
 
