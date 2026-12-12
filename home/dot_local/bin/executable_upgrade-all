@@ -1,4 +1,5 @@
 #!/usr/bin/env zsh
+# shellcheck disable=SC1071
 
 # Upgrade Homebrew and Mise, pinning brew packages excluded below. Run daily
 # by ~/Library/LaunchAgents/local.upgrade.plist.
