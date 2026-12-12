@@ -1,0 +1,4 @@
+# Zsh scripts are part of this repo; ShellCheck does not support the Zsh dialect.
+# PS: replaced by per-file disable in Zsh scripts themselves
+
+# disable=SC1071
