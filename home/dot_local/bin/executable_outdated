@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+
+set -euo pipefail
+
+{
+    brew outdated --verbose | sed -E 's/[)(><=!]//g; s/\s+/\t/g; s/^/brew /; '
+    mise outdated | sed -E 's/\s+/\t/g; s/^/mise /; s/latest\s+//'
+} | \
+sort | \
+column -t -s "$(printf '\t')"
