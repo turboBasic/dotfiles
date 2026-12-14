@@ -134,6 +134,7 @@ run = '''
   aws sts get-caller-identity --profile "$AWS_MCP_PROFILE" >/dev/null || true
   OP_SERVICE_ACCOUNT_TOKEN=$(op read "op://Personal/rbcvlawhbstklfig7ziwhju734/work-vw-service-account") claude --settings '{"apiKeyHelper":"/opt/{{ $CUSTOMER_M_ORG }}/bin/litellm-prd-helper"}' $@ --mcp-config "$HOME/.config/claude/mcp.json"
 '''
+run_windows = []
 
 [tasks.claude-{{ $CUSTOMER_M_ORG }}.env]
 CLAUDE_CODE_API_KEY_HELPER_TTL_MS = "120000"
