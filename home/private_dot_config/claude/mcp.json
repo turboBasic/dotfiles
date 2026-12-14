@@ -1,10 +1,5 @@
 {
   "mcpServers": {
-    "MCP_DOCKER": {
-      "command": "docker",
-      "args": ["mcp", "gateway", "run", "--profile", "profile"],
-      "env": {"MCP_GATEWAY_DOCKER_BIND_ALLOWED_PATHS": "${HOME}/00-projects"}
-    },
     "1password": {
       "type": "stdio",
       "command": "/Applications/1Password.app/Contents/MacOS/onepassword-mcp",
