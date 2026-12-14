@@ -27,6 +27,7 @@ shellenv
 showformat
 temurin
 tmpl
+toolhive
 toolname
 
 # Utilities
