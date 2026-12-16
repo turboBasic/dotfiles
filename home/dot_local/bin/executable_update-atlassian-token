@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+#
+# Store the token currently in the macOS clipboard in a 1Password item's "credential" field,
+# then clear the clipboard (only after the stored value is verified).
+#
+# Usage:
+#   ./update-atlassian-token VAULT/ITEM
+#
+# Options:
+#   -h, --help   Show this help
+#
+# Example:
+#   ./update-atlassian-token foo/foo__jira-session-token
+#
+
+set -euo pipefail
+IFS=$'\n\t'
+
+main() {
+  local ref="${1:-}"
+  local vault item token
+
+  if [[ "$ref" == "-h" || "$ref" == "--help" ]]; then
+    usage
+    return 0
+  fi
+
+  validate_dependencies
+  validate_ref "$ref"
+  vault="${ref%%/*}"
+  item="${ref#*/}"
+  token="$(read_clipboard_token)"
+  update_item "$vault" "$item" "$token"
+  verify_item "$vault" "$item" "$token"
+  clear_clipboard
+  echo "Updated op://$vault/$item/credential (${#token} characters)"
+}
+
+usage() {
+  sed -n '2,/^$/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//; /^#$/d'
+}
+
+fail() {
+  echo "ERROR: $*" >&2
+  exit 1
+}
+
+validate_dependencies() {
+  local tool
+  for tool in op jq pbpaste; do
+    command -v "$tool" >/dev/null || fail "$tool not found on PATH"
+  done
+}
+
+validate_ref() {
+  local ref="$1"
+  [[ "$ref" =~ ^[^/]+/.+$ ]] || fail "expected VAULT/ITEM, got '${ref}' (see --help)"
+}
+
+# The value is later placed in a Cookie header that mcp-atlassian splits on commas.
+read_clipboard_token() {
+  local token
+  token="$(pbpaste)"
+  [[ -n "$token" ]] || fail "clipboard is empty"
+  [[ "$token" != *$'\n'* ]] || fail "clipboard holds more than one line"
+  [[ "$token" != *,* ]] || fail "clipboard value contains a comma"
+  printf '%s' "$token"
+}
+
+update_item() {
+  local vault="$1" item="$2" token="$3"
+  local json
+
+  # Build the edited item first so a jq failure never reaches `op item edit`.
+  json="$(
+    op item get "$item" --vault "$vault" --format json \
+      | V="$token" jq '
+          [.fields[] | select(.id == "credential" or .label == "credential")] as $f
+          | if ($f | length) != 1
+            then error("expected exactly one credential field, found \($f | length)")
+            else (.fields[] | select(.id == "credential" or .label == "credential")).value = env.V
+            end'
+  )"
+  op item edit "$item" --vault "$vault" <<<"$json" >/dev/null
+}
+
+verify_item() {
+  local vault="$1" item="$2" token="$3"
+  [[ "$(op read "op://$vault/$item/credential")" == "$token" ]] \
+    || fail "stored value differs from clipboard after update"
+}
+
+clear_clipboard() {
+  pbcopy </dev/null
+}
+
+main "$@"
